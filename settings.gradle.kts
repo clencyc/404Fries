@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "404Fries"
+rootProject.name = "Mtaani"
 include(":app")

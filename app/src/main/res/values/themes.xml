@@ -1,10 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <style name="Theme.Mtaani" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#000000</item>
+        <item name="android:navigationBarColor">#FBF9F3</item>
+        <item name="android:statusBarColor">#FBF9F3</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
 
-    <style name="Theme._404Fries" parent="android:Theme.Material.Light.NoActionBar">
-            <item name="windowSplashScreenBackground">#FAF5EE</item>
-            <item name="android:statusBarColor">@android:color/transparent</item>
-            <item name="windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
-            <item name="postSplashScreenTheme">@style/Theme._404Fries</item>
+    <style name="Theme.Mtaani.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#FAFAF8</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_mark</item>
+        <item name="postSplashScreenTheme">@style/Theme.Mtaani</item>
     </style>
 </resources>
