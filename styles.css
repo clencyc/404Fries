@@ -450,19 +450,61 @@ a {
   line-height: 1.5;
 }
 
-.signup-actions {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  margin-top: 20px;
+.signup-form {
+  display: grid;
+  max-width: 560px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
 }
 
-.email-link {
-  font-size: 15px;
-  font-weight: 750;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  text-transform: uppercase;
+.form-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+  color: #e5e3de;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.form-field-full {
+  grid-column: 1 / -1;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #5b5a56;
+  border-radius: 9px;
+  color: #fff;
+  background: #232323;
+  font: inherit;
+}
+
+.form-field input::placeholder {
+  color: #aaa8a2;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  outline: 2px solid #d87855;
+  outline-offset: 2px;
+}
+
+.form-submit {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.form-status {
+  margin: 0;
+  color: #d3d1cc;
+  font-size: 13px;
+  line-height: 1.4;
 }
 
 .button-light {
@@ -473,6 +515,12 @@ a {
   background: #fff;
   font-size: 11px;
   text-transform: uppercase;
+  cursor: pointer;
+}
+
+.button-light:disabled {
+  cursor: wait;
+  opacity: 0.7;
 }
 
 .button-light:hover {
@@ -644,10 +692,17 @@ a {
     font-size: 30px;
   }
 
-  .signup-actions {
+  .signup-form {
+    grid-template-columns: 1fr;
+  }
+
+  .form-field-full {
+    grid-column: auto;
+  }
+
+  .form-submit {
     align-items: flex-start;
     flex-direction: column;
-    gap: 18px;
   }
 
   .site-footer {

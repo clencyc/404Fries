@@ -10,6 +10,7 @@
     <title>Mtaani — Your neighbourhood shops, one tap away</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="/src/main.js"></script>
   </head>
   <body>
     <header class="site-header">
@@ -152,12 +153,36 @@
             Tell us whether you are a customer or a shop owner, and we will be in
             touch when Mtaani opens in your area.
           </p>
-          <div class="signup-actions">
-            <a class="email-link" href="mailto:hello@mtaani.app?subject=Get%20early%20access">Your email</a>
-            <a class="button button-light" href="mailto:hello@mtaani.app?subject=Mtaani%20early%20access">
-              Get it on Google Play link
-            </a>
-          </div>
+          <form class="signup-form" id="early-access-form">
+            <label class="form-field">
+              <span>Full name</span>
+              <input name="full_name" type="text" autocomplete="name" maxlength="120" required />
+            </label>
+            <label class="form-field">
+              <span>Email address</span>
+              <input name="email" type="email" autocomplete="email" maxlength="254" required />
+            </label>
+            <label class="form-field">
+              <span>Phone number</span>
+              <input name="phone" type="tel" autocomplete="tel" maxlength="32" required />
+            </label>
+            <label class="form-field">
+              <span>I am a</span>
+              <select name="role" required>
+                <option value="" selected disabled>Select one</option>
+                <option value="customer">Customer</option>
+                <option value="shop_owner">Shop owner</option>
+              </select>
+            </label>
+            <label class="form-field form-field-full">
+              <span>Neighbourhood or area</span>
+              <input name="neighborhood" type="text" autocomplete="address-level2" maxlength="120" required />
+            </label>
+            <div class="form-submit form-field-full">
+              <button class="button button-light" type="submit">Get early access</button>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
         </div>
       </section>
     </main>
