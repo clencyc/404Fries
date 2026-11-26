@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 const signupForm = document.querySelector("#early-access-form");
 const formStatus = document.querySelector("#form-status");
 const submitButton = signupForm.querySelector('button[type="submit"]');
+const successDialog = document.querySelector("#success-dialog");
 
 signupForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -33,6 +34,7 @@ signupForm.addEventListener("submit", async (event) => {
 
     signupForm.reset();
     formStatus.textContent = "Thanks! You're on the early access list.";
+    successDialog.showModal();
   } catch (error) {
     console.error("Early access submission failed:", error);
     formStatus.textContent = "We couldn't reach the sign-up service. Please try again.";
